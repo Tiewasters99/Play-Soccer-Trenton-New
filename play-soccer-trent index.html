@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Soccer Trenton | Building Community Through Soccer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:wght@300;600;900&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #00B140;
+            --deep-blue: #0A2F51;
+            --bright-orange: #FF6B35;
+            --warm-yellow: #FFD23F;
+            --cream: #F8F4E8;
+            --charcoal: #1A1A1A;
+            --light-gray: #E8E8E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+            color: var(--charcoal);
+            background: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 47, 81, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--primary-green);
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-ball {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            position: relative;
+            animation: roll 2s ease-in-out infinite;
+        }
+
+        @keyframes roll {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-family: 'Inconsolata', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--warm-yellow);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--warm-yellow);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #164B7A 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, var(--primary-green) 35px, var(--primary-green) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, var(--bright-orange) 35px, var(--bright-orange) 70px);
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            max-width: 1200px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+            line-height: 1;
+            text-shadow: 3px 3px 0 var(--bright-orange);
+            animation: slideIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--warm-yellow);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Inconsolata', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #00D14F;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 177, 64, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 3px solid var(--warm-yellow);
+        }
+
+        .btn-secondary:hover {
+            background: var(--warm-yellow);
+            color: var(--deep-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--deep-blue);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bright-orange), var(--warm-yellow));
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: white;
+            border-radius: 0;
+            position: relative;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .mission-card {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--cream) 0%, white 100%);
+            border-left: 5px solid var(--primary-green);
+            box-shadow: 5px 5px 0 var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 10px 10px 0 var(--light-gray);
+        }
+
+        .mission-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--bright-orange);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .mission-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Programs Section */
+        .programs {
+            background: var(--deep-blue);
+            color: white;
+            margin: 4rem 0;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .programs::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(255, 107, 53, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .program-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--warm-yellow));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+        }
+
+        .program-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: var(--warm-yellow);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .program-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-highlight {
+            background: rgba(255, 210, 63, 0.2);
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-style: italic;
+            border-left: 3px solid var(--warm-yellow);
+        }
+
+        /* Image Placeholders */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .image-placeholder {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--primary-green), var(--deep-blue));
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .image-placeholder:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-placeholder::after {
+            content: 'Photo Coming Soon';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: 'Inconsolata', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        /* Founder Section */
+        .founder {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .founder {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .founder-image {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--bright-orange), var(--warm-yellow));
+            position: relative;
+            box-shadow: 20px 20px 0 var(--light-gray);
+        }
+
+        .founder-image::after {
+            content: 'Judy McPherson';
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .founder-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--deep-blue);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .founder-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .credentials {
+            background: var(--cream);
+            padding: 2rem;
+            margin-top: 2rem;
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .credentials h4 {
+            font-family: 'Inconsolata', monospace;
+            font-size: 1.1rem;
+            color: var(--bright-orange);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .credentials ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .credentials li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .credentials li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        /* International Network */
+        .international {
+            background: var(--cream);
+        }
+
+        .network-intro {
+            background: white;
+            padding: 3rem;
+            border-radius: 0;
+            margin-bottom: 3rem;
+            box-shadow: 10px 10px 0 var(--light-gray);
+        }
+
+        .network-intro h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--bright-orange);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .network-intro p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .country-card {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-bottom: 5px solid var(--primary-green);
+        }
+
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .country-flag {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .country-card h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .country-card p {
+            font-size: 1rem;
+            color: var(--charcoal);
+        }
+
+        /* World Cup Section */
+        .worldcup {
+            background: linear-gradient(135deg, var(--bright-orange) 0%, #E55D2E 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .worldcup::before {
+            content: '⚽';
+            position: absolute;
+            font-size: 30rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+        }
+
+        .worldcup-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .worldcup h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+        }
+
+        .worldcup-date {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--warm-yellow);
+            margin-bottom: 2rem;
+        }
+
+        .worldcup p {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--deep-blue);
+            color: white;
+            padding: 4rem 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--warm-yellow);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-family: 'Inconsolata', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--cream);
+            padding: 3rem 2rem;
+            border-top: 5px solid var(--primary-green);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--bright-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .contact-card p {
+            font-size: 1.1rem;
+        }
+
+        .contact-card a {
+            color: var(--primary-green);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--bright-orange);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-family: 'Inconsolata', monospace;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--warm-yellow);
+            text-decoration: none;
+            font-family: 'Inconsolata', monospace;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .program-cards,
+            .mission-grid,
+            .countries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-ball"></div>
+            Play Soccer Trenton
+        </a>
+        <ul>
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#founder">Founder</a></li>
+            <li><a href="#international">International</a></li>
+            <li><a href="#worldcup">World Cup 2026</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <h1>PLAY SOCCER TRENTON</h1>
+            <p class="tagline">Building Stronger Communities Through Soccer</p>
+            <p class="subtitle">A 501(c)(3) non-profit organization fostering health, wellness, purposeful play, and restorative justice through the beautiful game</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get Involved</a>
+                <a href="#programs" class="btn btn-secondary">Explore Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">16</div>
+                <div class="stat-label">Mercer County Schools</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">19</div>
+                <div class="stat-label">Goal by End of 2026</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">International Partner Countries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1999</div>
+                <div class="stat-label">Network Founded</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="mission">
+        <div class="section-header">
+            <h2 class="section-title">Our Mission</h2>
+            <p class="section-subtitle">Using the power of soccer to create lasting positive change in our community</p>
+        </div>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <h3>Health & Wellness</h3>
+                <p>Promoting physical activity, healthy lifestyles, and wellness education through engaging soccer programming that keeps our community active and thriving.</p>
+            </div>
+            <div class="mission-card">
+                <h3>Purposeful Play</h3>
+                <p>Creating meaningful recreational opportunities that build life skills, foster teamwork, and develop character through the beautiful game of soccer.</p>
+            </div>
+            <div class="mission-card">
+                <h3>Restorative Justice</h3>
+                <p>Strengthening family bonds and supporting reentry through innovative programs that connect incarcerated fathers with their children on the soccer field.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs">
+        <div class="section-header">
+            <h2 class="section-title">Our Programs</h2>
+            <p class="section-subtitle">Innovative initiatives that transform lives through soccer</p>
+        </div>
+        <div class="program-cards">
+            <div class="program-card">
+                <div class="program-icon">⚽</div>
+                <h3>Purposeful Play</h3>
+                <p>Our flagship program brings soccer to Mercer County schools, providing structured recreational activities that promote physical fitness, teamwork, and personal development.</p>
+                <div class="program-highlight">
+                    Currently serving 16 schools with plans to expand to 19 by the end of 2026
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">💚</div>
+                <h3>Health & Wellness</h3>
+                <p>Comprehensive health education integrated with soccer activities, teaching nutrition, injury prevention, and healthy lifestyle choices to create lifelong habits.</p>
+                <div class="program-highlight">
+                    Supported by New Jersey Department of Recreation and Mercer County
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">👨‍👧‍👦</div>
+                <h3>Restorative Justice Initiative</h3>
+                <p>A groundbreaking program enabling incarcerated fathers to maintain critical family bonds by spending recreational time playing soccer with their children, supporting successful reentry and family stability.</p>
+                <div class="program-highlight">
+                    Breaking barriers and building bridges between families affected by incarceration
+                </div>
+            </div>
+        </div>
+
+        <div class="image-grid">
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder" class="founder">
+        <div class="founder-image"></div>
+        <div class="founder-content">
+            <h2>About Our Founder</h2>
+            <p>Judy McPherson is the visionary founder and leader of Play Soccer Trenton, bringing decades of international development and educational experience to the organization.</p>
+            
+            <p>After retiring from her distinguished career, Judy founded Play Soccer Network International in 1999, which has grown into a network spanning six African countries. Her commitment to using sport as a vehicle for social development has transformed countless lives across continents.</p>
+            
+            <p>Following her time in the Princeton, New Jersey area where her husband served as Superintendent of Schools, Judy now resides in Mount Desert Island, Maine, while maintaining active leadership of Play Soccer Trenton's vital work in the community.</p>
+            
+            <div class="credentials">
+                <h4>Professional Background</h4>
+                <ul>
+                    <li>Former International Banker</li>
+                    <li>Deputy Director at UNICEF (10 years)</li>
+                    <li>Master in Public Affairs</li>
+                    <li>Extensive experience in public health, banking, and education sectors</li>
+                    <li>Founder of Play Soccer Network International (1999)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Network Section -->
+    <section id="international" class="international">
+        <div class="section-header">
+            <h2 class="section-title">International Network</h2>
+            <p class="section-subtitle">Part of a global movement for development through sport</p>
+        </div>
+
+        <div class="network-intro">
+            <h3>Play Soccer Network International</h3>
+            <p>Play Soccer Trenton is affiliated with Play Soccer Network International (PSNI), a pioneering organization founded in 1999 that uses soccer as a catalyst for community development across Africa. Headquartered in Ghana and chaired by distinguished international businessman Kweku Awotwi, PSNI has built a network of independently-run country organizations united by the common "Play for Fun, Learn for Life" curriculum.</p>
+            
+            <p>The network has received international recognition, including the "Sports NGO for Peace of the Year" award at the Peace and Sport International Forum in Monaco, and the Trophy for "Sport and Education" at the Global Sports Forum Barcelona. PSNI holds Consultative Status with the United Nations and is part of FIFA's "Football for Hope" initiative.</p>
+            
+            <p>Through this international partnership, Play Soccer Trenton benefits from proven methodologies, shared best practices, and a global community committed to empowering children and youth through the power of sport.</p>
+        </div>
+
+        <div class="section-header">
+            <h3 class="section-title" style="font-size: 2.5rem;">Network Countries</h3>
+        </div>
+
+        <div class="countries-grid">
+            <div class="country-card">
+                <div class="country-flag">🇬🇭</div>
+                <h4>Ghana</h4>
+                <p>Headquarters & Flagship Program</p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇿🇦</div>
+                <h4>South Africa</h4>
+                <p>Active Country Program</p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇲🇼</div>
+                <h4>Malawi</h4>
+                <p>Active Country Program</p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇨🇲</div>
+                <h4>Cameroon</h4>
+                <p>Developing Program</p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇱🇷</div>
+                <h4>Liberia</h4>
+                <p>Partner Organization</p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇸🇳</div>
+                <h4>Senegal</h4>
+                <p>Emerging Program</p>
+            </div>
+        </div>
+
+        <div class="network-intro" style="margin-top: 3rem;">
+            <h3>About Kweku Awotwi, International Chairman</h3>
+            <p>Kweku Andoh Awotwi is a distinguished Ghanaian businessman, engineer, and co-founder of Play Soccer Network International. He currently serves as Board Chairman of United Bank for Africa (Ghana) Ltd and Multimedia Group Ltd in Ghana. A Yale University graduate with a Master of Business Administration from Stanford, Mr. Awotwi brings decades of leadership experience in energy and mining industries to guide PSNI's international mission of development through sport.</p>
+        </div>
+    </section>
+
+    <!-- World Cup Section -->
+    <section id="worldcup" class="worldcup">
+        <div class="worldcup-content">
+            <h2>2026 FIFA WORLD CUP</h2>
+            <p class="worldcup-date">June 11 - July 19, 2026</p>
+            <p>The world's biggest sporting event is coming to North America! The 2026 FIFA World Cup will be hosted across the United States, Canada, and Mexico, featuring 48 teams for the first time in history.</p>
+            <p>This unprecedented moment presents an incredible opportunity for supporters of healthy activities and youth development to engage with soccer and healthy living. Join us in harnessing the excitement of World Cup fever to promote positive change in our communities.</p>
+            <p><strong>Play Soccer Trenton welcomes contributions and inquiries from all lovers of soccer, children, and healthy living.</strong> While we are not affiliated with FIFA, we share the passion for the beautiful game and its power to transform lives.</p>
+            <a href="#contact" class="btn btn-primary" style="margin-top: 1rem;">Join the Movement</a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="mission">
+        <div class="section-header">
+            <h2 class="section-title">Our Community</h2>
+            <p class="section-subtitle">See the impact of Play Soccer Trenton in action</p>
+        </div>
+        <div class="image-grid">
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+            <div class="image-placeholder"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2 class="section-title">Get Involved</h2>
+            <p class="section-subtitle">Join us in building stronger communities through soccer</p>
+        </div>
+        <div class="contact-info">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email Us</h3>
+                <p><a href="mailto:info@playsoccertrenton.org">info@playsoccertrenton.org</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Location</h3>
+                <p>Trenton, New Jersey<br>Serving Mercer County</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🤝</div>
+                <h3>Partner With Us</h3>
+                <p>Opportunities for schools, organizations, and community supporters</p>
+            </div>
+        </div>
+        <div style="margin-top: 3rem; padding: 2rem; background: var(--cream); max-width: 800px; margin-left: auto; margin-right: auto;">
+            <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--deep-blue); margin-bottom: 1rem; letter-spacing: 2px;">Support Our Mission</h3>
+            <p style="font-size: 1.15rem; margin-bottom: 1.5rem;">Play Soccer Trenton is a 501(c)(3) non-profit organization. Your tax-deductible donation helps us expand our programs and reach more children throughout Mercer County.</p>
+            <a href="#" class="btn btn-primary">Donate Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Play Soccer Trenton. A 501(c)(3) Non-Profit Organization</p>
+        <p>Play for Fun, Learn for Life</p>
+        <div class="footer-links">
+            <a href="#mission">Mission</a>
+            <a href="#programs">Programs</a>
+            <a href="#founder">About</a>
+            <a href="#international">International</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">
+            Affiliated with Play Soccer Network International | Not affiliated with FIFA
+        </p>
+    </footer>
+</body>
+</html>
